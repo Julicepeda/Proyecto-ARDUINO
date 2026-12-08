@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "author": "AquaAlerta",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 100,
+      "left": -130,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 20,
+      "left": -154,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": -100,
+      "left": -115,
+      "attrs": {
+        "value": "410"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:25",
+      "r1:2",
+      "green",
+      []
+    ],
+    [
+      "r1:1",
+      "led:A",
+      "green",
+      []
+    ],
+    [
+      "led:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v16",
+        "h45"
+      ]
+    ],
+    [
+      "pot:SIG",
+      "esp:34",
+      "blue",
+      [
+        "v25",
+        "h32"
+      ]
+    ],
+    [
+      "pot:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v38",
+        "h76"
+      ]
+    ],
+    [
+      "pot:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v53",
+        "h55"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
